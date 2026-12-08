@@ -16,5 +16,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/Nexora.Core/Nexora.Core.csproj" />
+    <ProjectReference Include="../../src/Nexora.Storage/Nexora.Storage.csproj" />
   </ItemGroup>
 </Project>
