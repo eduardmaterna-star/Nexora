@@ -17,9 +17,9 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Restore
-        run: dotnet restore tests/Nexora.Core.Tests/Nexora.Core.Tests.csproj
-      - name: Build core
-        run: dotnet build src/Nexora.Core/Nexora.Core.csproj --configuration Release --no-restore
+      - name: Restore solution
+        run: dotnet restore Nexora-F0.sln
+      - name: Build solution
+        run: dotnet build Nexora-F0.sln --configuration Release --no-restore
       - name: Test core
-        run: dotnet test tests/Nexora.Core.Tests/Nexora.Core.Tests.csproj --configuration Release --no-restore
+        run: dotnet test tests/Nexora.Core.Tests/Nexora.Core.Tests.csproj --configuration Release --no-build
