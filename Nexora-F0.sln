@@ -10,7 +10,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nexora.App", "src\Nexora.Ap
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nexora.Core.Tests", "tests\Nexora.Core.Tests\Nexora.Core.Tests.csproj", "{7A0E92D5-7E3F-4F62-B2B4-56D2A0BC7F32}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nexora.Storage", "src\\Nexora.Storage\\Nexora.Storage.csproj", "{A17C5D29-4F7B-4E6A-9D31-6A2B8C0E5F44}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nexora.Storage", "src\Nexora.Storage\Nexora.Storage.csproj", "{A17C5D29-4F7B-4E6A-9D31-6A2B8C0E5F44}"
 EndProject
 Global
  GlobalSection(SolutionConfigurationPlatforms) = preSolution
