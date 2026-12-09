@@ -1,38 +1,37 @@
-# NEXORA Architecture (initial proposal)
+# NEXORA Architecture
 
 ## Target platform
 
 - Windows 11 desktop
 - C# / .NET 10
-- WPF UI with MVVM
-- SQLite for local preferences, scan history, and operation records
+- WPF desktop UI
+- SQLite for local operation history and future preferences
 
-## Proposed solution layout
+## Current solution layout
 
 ```text
 NEXORA/
 ├── src/
-│   ├── Nexora.App/             # WPF shell, navigation, localization, composition root
-│   ├── Nexora.Core/            # Domain models, risk levels, action contracts
-│   ├── Nexora.Infrastructure/   # Windows APIs, storage scans, persistence
-│   └── Nexora.Modules/          # Diagnostic and maintenance modules
+│   ├── Nexora.App/             # WPF shell, navigation and Czech/English UI
+│   ├── Nexora.Core/            # Risk levels, operation contracts and policy
+│   ├── Nexora.Windows/         # Read-only Windows diagnostics (WMI/system APIs)
+│   └── Nexora.Storage/         # SQLite persistence and operation-history repository
 ├── tests/
-│   ├── Nexora.Core.Tests/
-│   └── Nexora.Infrastructure.Tests/
+│   └── Nexora.Core.Tests/      # Core policy and SQLite history tests
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── ROADMAP.md
 │   └── SECURITY.md
-└── README.md
+└── Nexora-F0.sln
 ```
 
 ## Layer boundaries
 
-- **App:** presentation, navigation, localization, user interaction.
-- **Core:** platform-independent models and rules; no direct OS mutation.
-- **Infrastructure:** implementation of OS and persistence interfaces.
-- **Modules:** independently testable diagnostics and maintenance workflows.
-- **Tests:** unit tests for risk classification, path validation, and action planning; integration tests for supported Windows behavior.
+- **App:** presentation, navigation, localization, and user interaction. It should not directly mutate Windows state.
+- **Core:** platform-independent models and rules; no direct OS mutation or WPF dependency.
+- **Windows:** read-only Windows-specific diagnostics today; future system operations must be narrowly scoped and reviewed.
+- **Storage:** local persistence behind repository interfaces. It must not collect or transmit data.
+- **Tests:** unit and integration tests for risk classification, validation, storage behavior, and supported Windows functionality.
 
 ## Maintenance action lifecycle
 
