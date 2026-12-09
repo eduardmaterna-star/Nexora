@@ -25,8 +25,8 @@ NEXORA is a Windows 11 desktop application focused on understandable system diag
 ## Technology baseline
 
 - C# and .NET 10
-- WPF with MVVM
-- SQLite for local settings and history
+- WPF desktop shell
+- SQLite for local operation history
 - Windows APIs and carefully scoped PowerShell integration
 - Hardware monitoring through a separately evaluated library (license and API review required)
 
@@ -40,10 +40,10 @@ NEXORA is a Windows 11 desktop application focused on understandable system diag
 6. Validate paths and inputs; avoid shell-string construction where safer APIs exist.
 7. Log outcomes without collecting unnecessary personal data.
 
-## Development
+## Current implementation status
 
-The repository is being initialized. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
+The repository contains an early WPF dashboard, a Czech/English interface switch, read-only Windows hardware/system diagnostics, a local SQLite history for diagnostic scans, an operation-risk policy in the core layer, and Windows CI.
 
-## Status
+**No cleanup, system-repair, driver, or performance-tuning actions are implemented yet.** The current application is an engineering preview, not a production release.
 
-**Early planning / foundation.** No system-optimization actions are implemented yet.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/ROADMAP.md](docs/ROADMAP.md), and [docs/SECURITY.md](docs/SECURITY.md).
