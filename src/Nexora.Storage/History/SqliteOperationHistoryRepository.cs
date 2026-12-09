@@ -23,8 +23,7 @@ public sealed class SqliteOperationHistoryRepository : IOperationHistoryReposito
         {
             DataSource = fullPath,
             Mode = SqliteOpenMode.ReadWriteCreate,
-            Cache = SqliteCacheMode.Shared,
-            Pooling = true
+            Pooling = false
         };
         _connectionString = builder.ToString();
     }

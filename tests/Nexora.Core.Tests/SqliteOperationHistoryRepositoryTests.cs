@@ -8,15 +8,15 @@ public sealed class SqliteOperationHistoryRepositoryTests
     [Fact]
     public async Task AddAndGetRecent_PersistsEntriesInNewestFirstOrder()
     {
-        var directory = Path.Combine(Path.GetTempPath(), "NexoraTests", Guid.NewGuid().ToString("N"));
-        var databasePath = Path.Combine(directory, "history.db");
+        var directory = CreateTempDirectory();
         try
         {
-            var repository = new SqliteOperationHistoryRepository(databasePath);
+            var repository = new SqliteOperationHistoryRepository(Path.Combine(directory, "history.db"));
+            var now = DateTimeOffset.UtcNow;
             var first = new OperationHistoryEntry("scan.first", OperationStatus.Succeeded, "First scan",
-                DateTimeOffset.UtcNow.AddMinutes(-2), DateTimeOffset.UtcNow.AddMinutes(-1));
+                now.AddMinutes(-2), now.AddMinutes(-1));
             var second = new OperationHistoryEntry("scan.second", OperationStatus.Failed, "Second scan",
-                DateTimeOffset.UtcNow.AddSeconds(-30), DateTimeOffset.UtcNow.AddSeconds(-20));
+                now.AddSeconds(-30), now.AddSeconds(-20));
 
             await repository.AddAsync(first);
             await repository.AddAsync(second);
@@ -25,29 +25,80 @@ public sealed class SqliteOperationHistoryRepositoryTests
             Assert.Equal(2, entries.Count);
             Assert.Equal("scan.second", entries[0].OperationId);
             Assert.Equal(OperationStatus.Failed, entries[0].Status);
+            Assert.Equal("Second scan", entries[0].Message);
             Assert.Equal("scan.first", entries[1].OperationId);
+            Assert.Equal(OperationStatus.Succeeded, entries[1].Status);
         }
         finally
         {
-            if (Directory.Exists(directory))
-                Directory.Delete(directory, recursive: true);
+            DeleteTempDirectory(directory);
         }
     }
 
-    [Fact]
-    public async Task GetRecentAsync_RejectsOutOfRangeLimit()
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    [InlineData(1001)]
+    public async Task GetRecentAsync_RejectsOutOfRangeLimit(int limit)
     {
-        var repository = new SqliteOperationHistoryRepository(Path.Combine(Path.GetTempPath(), "NexoraTests", Guid.NewGuid().ToString("N"), "history.db"));
-        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => repository.GetRecentAsync(0));
+        var directory = CreateTempDirectory();
+        try
+        {
+            var repository = new SqliteOperationHistoryRepository(Path.Combine(directory, "history.db"));
+            await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => repository.GetRecentAsync(limit));
+        }
+        finally
+        {
+            DeleteTempDirectory(directory);
+        }
     }
 
     [Fact]
     public async Task AddAsync_RejectsNegativeDuration()
     {
-        var repository = new SqliteOperationHistoryRepository(Path.Combine(Path.GetTempPath(), "NexoraTests", Guid.NewGuid().ToString("N"), "history.db"));
-        var entry = new OperationHistoryEntry("scan.invalid", OperationStatus.Succeeded, "Invalid timing",
-            DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddSeconds(-1));
+        var directory = CreateTempDirectory();
+        try
+        {
+            var repository = new SqliteOperationHistoryRepository(Path.Combine(directory, "history.db"));
+            var entry = new OperationHistoryEntry("scan.invalid", OperationStatus.Succeeded, "Invalid timing",
+                DateTimeOffset.UtcNow, DateTimeOffset.UtcNow.AddSeconds(-1));
 
-        await Assert.ThrowsAsync<ArgumentException>(() => repository.AddAsync(entry));
+            await Assert.ThrowsAsync<ArgumentException>(() => repository.AddAsync(entry));
+        }
+        finally
+        {
+            DeleteTempDirectory(directory);
+        }
+    }
+
+    [Fact]
+    public async Task AddAsync_RejectsOversizedMessage()
+    {
+        var directory = CreateTempDirectory();
+        try
+        {
+            var repository = new SqliteOperationHistoryRepository(Path.Combine(directory, "history.db"));
+            var entry = new OperationHistoryEntry("scan.invalid", OperationStatus.Succeeded,
+                new string('x', 1001), DateTimeOffset.UtcNow, DateTimeOffset.UtcNow);
+
+            await Assert.ThrowsAsync<ArgumentException>(() => repository.AddAsync(entry));
+        }
+        finally
+        {
+            DeleteTempDirectory(directory);
+        }
+    }
+
+    private static string CreateTempDirectory()
+    {
+        var directory = Path.Combine(Path.GetTempPath(), "NexoraTests", Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(directory);
+        return directory;
+    }
+
+    private static void DeleteTempDirectory(string directory)
+    {
+        if (Directory.Exists(directory))
+            Directory.Delete(directory, recursive: true);
     }
 }
