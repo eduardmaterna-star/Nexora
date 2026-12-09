@@ -2,6 +2,7 @@ using Nexora.App.Localization;
 using Nexora.Core.Operations;
 using Nexora.Storage.History;
 using Nexora.Windows.Diagnostics;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 
