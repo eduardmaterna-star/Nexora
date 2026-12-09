@@ -4,19 +4,22 @@
 - [x] Repository overview and initial safety principles
 - [x] Initial architecture and layer boundaries
 - [x] Development roadmap
-- [ ] Create .NET solution and projects
-- [ ] Configure nullable reference types, analyzers, and formatting
-- [ ] Add CI build and test workflow
+- [x] Create .NET solution and projects
+- [x] Configure nullable reference types
+- [x] Add Windows CI build and test workflow
+- [x] Add core risk policy and initial automated tests
+- [x] Add local SQLite operation-history persistence
+- [x] Fail package restore for NuGet vulnerability advisories (NU1901–NU1904)
 
 ## F1 — App shell
-- [ ] WPF application shell and navigation
-- [ ] Czech and English localization
+- [x] WPF application shell and basic navigation
+- [x] Czech and English localization for the current dashboard
 - [ ] Onboarding flow with five experience levels
-- [ ] Settings and consent preferences
+- [ ] Full settings and consent preferences
 
 ## F2 — Read-only diagnostics
-- [ ] OS and hardware summary
-- [ ] Storage usage overview
+- [x] Initial OS and hardware summary (CPU, GPU, RAM, Windows and system drive)
+- [ ] Detailed storage usage overview
 - [ ] Startup application inventory
 - [ ] Basic system health report
 - [ ] Structured diagnostic export
@@ -25,7 +28,7 @@
 - [ ] Cleanup candidate discovery
 - [ ] Preview with estimated size and file scope
 - [ ] Safe path and file-type validation
-- [ ] Cancellation, progress, and operation log
+- [ ] Generic operation history, cancellation, and progress reporting
 - [ ] Confirmation and recovery guidance for higher-risk actions
 
 ## F4 — Advanced modules
@@ -42,4 +45,4 @@
 - [ ] Installer, signing strategy, and release documentation
 - [ ] Performance and reliability validation
 
-Roadmap items are goals, not claims that features already exist.
+Roadmap items are goals, not claims that features already exist. Checked items describe only the limited implementation currently present; they do not imply release readiness.
