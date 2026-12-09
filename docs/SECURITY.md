@@ -10,6 +10,16 @@
 - Do not store credentials, access tokens, or secrets in source control.
 - Request administrator privileges only for individual operations that require them.
 
+## Current implementation safeguards
+
+- NuGet vulnerability advisories NU1901–NU1904 are treated as errors during restore through the root Directory.Build.props.
+- The SQLite native bundle is explicitly pinned to SQLitePCLRaw.bundle_e_sqlite3 2.1.14 rather than the vulnerable transitive 2.1.11 package.
+- Diagnostic scan history is stored under the current user's local application data directory (%LOCALAPPDATA%/NEXORA).
+- History records contain an operation identifier, status, short message, and UTC timestamps. Exception objects, full hardware reports, and credentials are not persisted.
+- The current diagnostic scan reads system information only; it does not change Windows settings.
+
+These are initial safeguards, not a completed security certification or threat model.
+
 ## Implementation checklist
 
 - [ ] Threat model and trust boundaries
